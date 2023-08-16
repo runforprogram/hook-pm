@@ -1,0 +1,32 @@
+apply plugin: 'com.android.application'
+android {
+    namespace 'com.run.hookpm'
+    compileSdkVersion 33
+    defaultConfig {
+        applicationId "jianqiang.com.hostapp"
+        minSdkVersion 21
+        targetSdkVersion 28
+        versionCode 1
+        versionName "1.0"
+    }
+    buildTypes {
+        release {
+            signingConfig
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+        }
+    }
+    lintOptions {
+        checkReleaseBuilds false
+        abortOnError false
+        ignoreWarnings true
+        disable 'MissingTranslation'
+    }
+}
+
+dependencies {
+    implementation fileTree(dir: 'libs', include: ['library-debug.aar'])
+    implementation "androidx.appcompat:appcompat:1.2.0"
+    implementation "com.github.tiann:FreeReflection:3.1.0"
+    testImplementation 'junit:junit:4.12'
+}
