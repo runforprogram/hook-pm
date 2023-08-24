@@ -9,7 +9,7 @@ import android.util.Log;
 import androidx.appcompat.app.AppCompatActivity;
 
 public class MainActivity extends AppCompatActivity {
-    String TAG = "MainActivity";
+    String TAG = MainActivity.class.getSimpleName();
     @Override
     protected void attachBaseContext(Context newBase) {
         super.attachBaseContext(newBase);

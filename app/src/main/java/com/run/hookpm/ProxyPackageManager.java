@@ -36,7 +36,7 @@ import java.lang.reflect.Method;
 import java.util.List;
 
 public class ProxyPackageManager extends PackageManager {
-    String TAG = ProxyPackageManager.class.getName();
+    String TAG = ProxyPackageManager.class.getSimpleName();
     PackageManager originApplicationPackageManager = null;
 
     public ProxyPackageManager(PackageManager packageManager) {

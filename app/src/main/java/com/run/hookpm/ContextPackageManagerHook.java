@@ -10,7 +10,7 @@ import android.util.Log;
 import java.lang.reflect.Field;
 
 public class ContextPackageManagerHook {
-    private final static String TAG = ContextPackageManagerHook.class.getName();
+    private final static String TAG = ContextPackageManagerHook.class.getSimpleName();
     private final static boolean selectUseExtend = true;//使用继承ApplicationPackageManager的方式实现替换类
     private final static boolean canUseExtend = Build.VERSION.SDK_INT>Build.VERSION_CODES.M;
     private final static boolean useExtend = selectUseExtend&&canUseExtend;

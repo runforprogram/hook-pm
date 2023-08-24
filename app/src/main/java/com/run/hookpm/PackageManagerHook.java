@@ -12,7 +12,7 @@ import java.lang.reflect.Method;
 import java.lang.reflect.Proxy;
 
 public class PackageManagerHook {
-    public static final String TAG = PackageManagerHook.class.getName();
+    public static final String TAG = PackageManagerHook.class.getSimpleName();
 
     public static void hook(Context context) throws ClassNotFoundException, NoSuchMethodException, InvocationTargetException, IllegalAccessException, NoSuchFieldException {
         // 获取全局的ActivityThread对象

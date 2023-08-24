@@ -8,7 +8,7 @@ import com.run.hookpm.ReflectPm;
 
 // Android 6.0和以下的ApplicationPackageManager是final的
 public class ExtendApplicationPackageManager extends ApplicationPackageManager {
-    public static String TAG = ExtendApplicationPackageManager.class.getName();
+    public static String TAG = ExtendApplicationPackageManager.class.getSimpleName();
 
     PackageManager originApplicationPackageManager = null;
 

@@ -7,7 +7,7 @@ import android.net.Uri;
 import android.util.Log;
 
 public class MyProvider_2 extends ContentProvider {
-    private final static  String TAG = MyProvider_2.class.getName();
+    private final static  String TAG = MyProvider_2.class.getSimpleName();
     @Override
     public boolean onCreate() {
         Log.e(TAG, "hookContextImpl before provider onCreate ="+ MyApplication.getContext().getPackageManager().getClass().getCanonicalName());

@@ -14,7 +14,7 @@ import me.weishu.reflection.Reflection;
 
 
 public class MyApplication extends Application {
-    private final static String TAG = MyApplication.class.getName();
+    private final static String TAG = MyApplication.class.getSimpleName();
     private static Context sContext;
 
     @Override

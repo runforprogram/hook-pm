@@ -16,7 +16,7 @@ import java.lang.reflect.Method;
  * 通过反射调用getPackageInfo的最终实现方法，避免被合规检测到ApplicationPackageManager的getPackageInfo方法调用
  */
 public class ReflectPm {
-    public static final String TAG = ReflectPm.class.getName();
+    public static final String TAG = ReflectPm.class.getSimpleName();
     public static @Nullable  PackageInfo getPackInfo(PackageManager pm, String packageName, int flag){
         PackageManager appPm;
         if (pm instanceof ProxyPackageManager) {
