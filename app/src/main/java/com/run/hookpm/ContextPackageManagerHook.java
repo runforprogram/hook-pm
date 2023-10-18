@@ -1,5 +1,6 @@
 package com.run.hookpm;
 
+import android.app.ApplicationPackageManager;
 import android.app.ExtendApplicationPackageManager;
 import android.content.Context;
 import android.content.ContextWrapper;
@@ -7,10 +8,17 @@ import android.content.pm.PackageManager;
 import android.os.Build;
 import android.util.Log;
 
+import com.android.dx.stock.ProxyBuilder;
+
+import java.io.IOException;
 import java.lang.reflect.Field;
+import java.lang.reflect.InvocationHandler;
+import java.lang.reflect.Method;
+import java.util.Arrays;
 
 public class ContextPackageManagerHook {
     private final static String TAG = ContextPackageManagerHook.class.getSimpleName();
+    private final static boolean useCglib = true;
     private final static boolean selectUseExtend = true;//使用继承ApplicationPackageManager的方式实现替换类
     private final static boolean canUseExtend = Build.VERSION.SDK_INT>Build.VERSION_CODES.M;
     private final static boolean useExtend = selectUseExtend&&canUseExtend;
@@ -37,7 +45,11 @@ public class ContextPackageManagerHook {
             } else if (applicationPM instanceof ProxyPackageManager) {
                 return;
             }
-            if (useExtend) {
+            if (useCglib){
+                PackageManager originPm = context.getPackageManager();
+                PackageManager proxyPm = (PackageManager) new MyProxyPm(context, originPm).getProxy();
+                packageManagerFiled.set(contextImpl,proxyPm);
+            }else if (useExtend) {
                 Class<?> extendPmClass = Class.forName("android.app.ExtendApplicationPackageManager");
                 ExtendApplicationPackageManager  extendPm= new ExtendApplicationPackageManager((PackageManager) applicationPM);
                 // 将ApplicationPackageManager的mContext和mPm设置到新ExtendApplicationPackageManager对象的对应Filed上
