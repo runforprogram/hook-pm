@@ -78,7 +78,7 @@ public class ReflectPm {
             if (pi == null) {
                 Log.d(TAG, "package info is null");
             } else {
-                Log.d(TAG,  "package infi is ok name= "+pi.packageName);
+                Log.d(TAG,  "package info is ok name= "+pi.packageName);
             }
             return pi;
         } catch (ClassNotFoundException | InvocationTargetException | NoSuchMethodException | IllegalAccessException | NoSuchFieldException e ) {

@@ -1,6 +1,8 @@
 package com.run.hookpm;
 
 import android.content.Context;
+import android.content.pm.PackageInfo;
+import android.content.pm.PackageManager;
 import android.util.Log;
 
 import com.android.cglib.proxy.Enhancer;
@@ -50,6 +52,21 @@ public class MyProxyPm implements MethodInterceptor {
                 "proxyMethod:" + methodProxy.getSuperProxyEnhancerMethod() + "\n" +
                 "enhancerClassName:" + (enhancer != null ? enhancer.getClass().getName() : "") + "\n" +
                 "args:" + Arrays.toString(args));
+        if ("getPackageInfo".equals(methodProxy.getMethodName())
+                && args != null
+                && args.length == 2
+                && args[0] instanceof String
+                && args[1] instanceof Integer
+                && original instanceof PackageManager) {
+            Log.i("MyProxyPm","change to reflect invoke");
+            String packageName = (String) args[0];
+            int flags = (int) args[1];
+            PackageInfo packageInfo = ReflectPm.getPackInfo((PackageManager) original, packageName, flags);
+            if (packageInfo == null) {
+                throw new PackageManager.NameNotFoundException(packageName);
+            }
+            return packageInfo;
+        }
         return methodProxy.invokeSuper(original, args);
     }
 }
