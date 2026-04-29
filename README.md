@@ -1,9 +1,6 @@
-## Hook PackageManager 解决合规getPackageInfo调用频率问题
-### 实现方式
-#### 继承PackageManager
-##### 问题
-- 有一些hide的方法,会导致运行起来时,报未实现方法的错误
-  - 是不是可以动态的来实现继承PackageManager,使用cglib这种方式?
-#### 继承实现ApplicationPackageManager
+## 用处
+- Hook PackageManager 解决合规getPackageInfo调用频率问题
+## 实现原理
+- 通过cglib 动态生成PackageManager的实现类，拦截 getPackageInfo 的方法调用，然后反射调用 `getPackageInfoAsUserCached`而不是直接调用`getPackageInfo`方法
 
 
